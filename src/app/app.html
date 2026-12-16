@@ -1,0 +1,53 @@
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">I</div>
+      <span>InvoiceGuard</span>
+    </div>
+
+    <p class="nav-heading">WORKSPACE</p>
+
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span>▦</span> Dashboard
+      </a>
+
+      <a routerLink="/invoices" routerLinkActive="active">
+        <span>▤</span> All Invoices
+      </a>
+
+      <a routerLink="/upload" routerLinkActive="active">
+        <span>↑</span> Upload Invoice
+      </a>
+
+      <a routerLink="/review" routerLinkActive="active">
+        <span>◷</span> Review Queue
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="avatar">AC</span>
+      <div>
+        <strong>Accounts Team</strong>
+        <small>City Council</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <span class="breadcrumb">Workspace / InvoiceGuard</span>
+        <h2>Invoice Management</h2>
+      </div>
+      <span class="user-label">Accounts Department</span>
+    </header>
+
+    <section class="page-content">
+      <router-outlet />
+    </section>
+  </main>
+
+</div>

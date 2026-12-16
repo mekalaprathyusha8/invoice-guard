@@ -1,0 +1,76 @@
+
+<div class="dashboard">
+
+  <div class="welcome-section">
+    <div>
+      <h1>Good afternoon, Accounts Team</h1>
+      <p>Here's an overview of your invoice processing activity.</p>
+    </div>
+
+    <a routerLink="/upload" class="upload-button">
+      + Upload Invoice
+    </a>
+  </div>
+
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-card">
+        <div class="stat-top">
+          <span>{{ stat.label }}</span>
+          <span class="stat-icon" [ngClass]="stat.color">
+            {{ stat.icon }}
+          </span>
+        </div>
+        <h2>{{ stat.value }}</h2>
+        <p>Sample dashboard data</p>
+      </div>
+    }
+  </div>
+
+  <section class="invoice-section">
+    <div class="section-header">
+      <div>
+        <h2>Recent Invoices</h2>
+        <p>Review recently processed invoices.</p>
+      </div>
+      <a routerLink="/invoices">View all invoices →</a>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Vendor</th>
+            <th>Invoice Number</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (invoice of invoices; track invoice.id) {
+            <tr>
+              <td class="vendor">{{ invoice.vendor }}</td>
+              <td>{{ invoice.invoiceNumber }}</td>
+              <td>{{ invoice.date | date:'dd MMM yyyy' }}</td>
+              <td class="amount">
+                {{ invoice.amount | currency:'INR':'symbol':'1.2-2' }}
+              </td>
+              <td>
+                <span class="status" [ngClass]="{
+                  'ready': invoice.status === 'Ready for review',
+                  'pending': invoice.status === 'Needs review',
+                  'flagged': invoice.status === 'Flagged'
+                }">
+                  {{ invoice.status }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>

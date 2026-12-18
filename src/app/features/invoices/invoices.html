@@ -1,1 +1,132 @@
-<p>invoices works!</p>
+<section class="invoices-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">INVOICE MANAGEMENT</span>
+            <h1>All Invoices</h1>
+            <p>View, search and manage your invoice records.</p>
+        </div>
+
+        <a routerLink="/upload" class="upload-button">
+            + Upload Invoice
+        </a>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span class="stat-label">Total Invoices</span>
+            <strong>{{ invoices.length }}</strong>
+            <span class="stat-description">All recorded invoices</span>
+        </div>
+
+        <div class="stat-card green">
+            <span class="stat-label">Ready for Review</span>
+            <strong>{{ readyCount }}</strong>
+            <span class="stat-description">Awaiting human verification</span>
+        </div>
+
+        <div class="stat-card orange">
+            <span class="stat-label">Needs Attention</span>
+            <strong>{{ reviewCount }}</strong>
+            <span class="stat-description">Require further checks</span>
+        </div>
+
+        <div class="stat-card red">
+            <span class="stat-label">Flagged Invoices</span>
+            <strong>{{ flaggedCount }}</strong>
+            <span class="stat-description">Potential issues identified</span>
+        </div>
+
+    </div>
+
+    <!-- Invoice Table -->
+    <div class="table-card">
+
+        <div class="table-heading">
+            <div>
+                <h2>Invoice Records</h2>
+                <p>{{ filteredInvoices.length }} invoices found</p>
+            </div>
+        </div>
+
+        <div class="filters">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" [(ngModel)]="searchTerm" placeholder="Search vendor or invoice number..." />
+            </div>
+
+            <select [(ngModel)]="selectedStatus">
+                <option value="All">All Statuses</option>
+                <option value="Ready for Review">Ready for Review</option>
+                <option value="Needs Review">Needs Review</option>
+                <option value="Flagged">Flagged</option>
+            </select>
+
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Vendor</th>
+                        <th>Invoice Date</th>
+                        <th>Due Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (invoice of filteredInvoices; track invoice.id) {
+                    <tr>
+                        <td class="invoice-number">
+                            {{ invoice.invoiceNumber }}
+                        </td>
+
+                        <td class="vendor-name">
+                            {{ invoice.vendor }}
+                        </td>
+
+                        <td>{{ invoice.invoiceDate | date:'dd MMM yyyy' }}</td>
+
+                        <td>{{ invoice.dueDate | date:'dd MMM yyyy' }}</td>
+
+                        <td class="amount">
+                            {{ invoice.amount | currency:'INR':'symbol':'1.2-2' }}
+                        </td>
+
+                        <td>
+                            <span class="status" [class.ready]="invoice.status === 'Ready for Review'"
+                                [class.pending]="invoice.status === 'Needs Review'"
+                                [class.flagged]="invoice.status === 'Flagged'">
+                                {{ invoice.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <div>▤</div>
+                            <strong>No invoices found</strong>
+                            <p>Try changing your search or status filter.</p>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footer">
+            Showing {{ filteredInvoices.length }} of {{ invoices.length }} invoices
+        </div>
+    </div>
+    <div class="demo-note">
+        <strong>Demo data:</strong>
+        Submitted invoices are shared across the application
+        using the InvoiceService. Data is currently stored in memory
+        and will reset when the page is refreshed.
+    </div>
+</section>

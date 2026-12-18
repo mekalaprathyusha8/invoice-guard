@@ -22,7 +22,7 @@
           </span>
         </div>
         <h2>{{ stat.value }}</h2>
-        <p>Sample dashboard data</p>
+        <p>Live invoice data</p>
       </div>
     }
   </div>
@@ -31,7 +31,7 @@
     <div class="section-header">
       <div>
         <h2>Recent Invoices</h2>
-        <p>Review recently processed invoices.</p>
+        <p>Review recently submitted invoices.</p>
       </div>
       <a routerLink="/invoices">View all invoices →</a>
     </div>
@@ -53,18 +53,24 @@
             <tr>
               <td class="vendor">{{ invoice.vendor }}</td>
               <td>{{ invoice.invoiceNumber }}</td>
-              <td>{{ invoice.date | date:'dd MMM yyyy' }}</td>
+              <td>{{ invoice.invoiceDate | date:'dd MMM yyyy' }}</td>
               <td class="amount">
                 {{ invoice.amount | currency:'INR':'symbol':'1.2-2' }}
               </td>
               <td>
                 <span class="status" [ngClass]="{
-                  'ready': invoice.status === 'Ready for review',
-                  'pending': invoice.status === 'Needs review',
+                  'ready': invoice.status === 'Ready for Review',
+                  'pending': invoice.status === 'Needs Review',
                   'flagged': invoice.status === 'Flagged'
                 }">
                   {{ invoice.status }}
                 </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-state">
+                No invoices submitted yet. Upload and review an invoice to get started.
               </td>
             </tr>
           }

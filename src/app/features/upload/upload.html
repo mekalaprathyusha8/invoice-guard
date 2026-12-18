@@ -1,1 +1,150 @@
-<p>upload works!</p>
+
+<section class="upload-page">
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">STEP 01 / UPLOAD</span>
+      <h1>Upload Invoice</h1>
+      <p>Upload an invoice to begin the verification process.</p>
+    </div>
+  </div>
+
+  <div class="upload-layout">
+    <div class="upload-card">
+      <div class="card-heading">
+        <div>
+          <h2>Invoice Document</h2>
+          <p>Select a PDF or image file to upload.</p>
+        </div>
+        <span class="required-label">Required</span>
+      </div>
+
+      <div
+        class="drop-zone"
+        [class.dragging]="isDragging"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+      >
+        <div class="upload-icon">↑</div>
+
+        <h3>Drag and drop your invoice here</h3>
+        <p>or browse files from your computer</p>
+
+        <label class="browse-button">
+          Browse Files
+          <input
+            type="file"
+            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+            (change)="onFileSelected($event)"
+            hidden
+          />
+        </label>
+
+        <span class="file-hint">
+          Supported formats: PDF, JPG, PNG · Maximum size: 10 MB
+        </span>
+      </div>
+
+      @if (errorMessage) {
+        <div class="error-message">
+          <span>!</span>
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (selectedFile) {
+        <div class="selected-file">
+          <div class="file-icon">
+            {{ isPdf ? 'PDF' : 'IMG' }}
+          </div>
+
+          <div class="file-details">
+            <strong>{{ selectedFile.name }}</strong>
+            <span>{{ fileSize }}</span>
+          </div>
+
+          <button
+            type="button"
+            class="remove-button"
+            (click)="removeFile()"
+          >
+            Remove
+          </button>
+        </div>
+
+        <div class="preview-section">
+          <div class="preview-heading">
+            <h3>File Preview</h3>
+
+            @if (isPdf && previewUrl) {
+              <a
+                [href]="previewUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="open-link"
+              >
+                Open PDF in new tab ↗
+              </a>
+            }
+          </div>
+
+          @if (isImage && previewUrl) {
+            <div class="image-preview">
+              <img [src]="previewUrl" alt="Selected invoice preview" />
+            </div>
+          }
+
+          @if (isPdf) {
+            <div class="pdf-preview">
+              <div class="pdf-symbol">PDF</div>
+              <strong>{{ selectedFile.name }}</strong>
+              <p>Your PDF is ready to preview.</p>
+              <span>Use "Open PDF in new tab" above to view it.</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <aside class="info-card">
+      <div class="info-icon">ⓘ</div>
+      <h2>Before you upload</h2>
+
+      <ul class="checklist">
+        <li>
+          <span>✓</span>
+          Ensure the invoice is clear and readable.
+        </li>
+        <li>
+          <span>✓</span>
+          Check that all pages are included.
+        </li>
+        <li>
+          <span>✓</span>
+          Upload PDF, JPG or PNG files only.
+        </li>
+        <li>
+          <span>✓</span>
+          Keep the file size under 10 MB.
+        </li>
+      </ul>
+
+      <div class="security-note">
+        <span>🔒</span>
+        <div>
+          <strong>Human verification matters</strong>
+          <p>
+            InvoiceGuard helps organize invoice information.
+            Final payment decisions must always be made by an authorized
+            human reviewer.
+          </p>
+        </div>
+      </div>
+
+      <div class="status-note">
+        <span class="status-dot"></span>
+        Upload and preview only — extraction is not yet enabled.
+      </div>
+    </aside>
+  </div>
+</section>

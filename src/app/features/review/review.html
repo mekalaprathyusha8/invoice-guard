@@ -1,1 +1,218 @@
-<p>review works!</p>
+<section class="review-page">
+
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">STEP 02 / VERIFICATION</span>
+            <h1>Review Invoice</h1>
+            <p>Verify invoice information before sending it for human review.</p>
+        </div>
+
+        <span class="review-badge">Human verification required</span>
+    </div>
+
+    <div class="review-layout">
+
+        <div class="review-form">
+
+            <!-- Vendor Details -->
+            <div class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h2>Vendor Information</h2>
+                        <p>Enter the supplier's invoice details.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Vendor Name <span>*</span></label>
+                        <input type="text" [(ngModel)]="vendorName" placeholder="e.g. ABC Office Supplies" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Invoice Number <span>*</span></label>
+                        <input type="text" [(ngModel)]="invoiceNumber" placeholder="e.g. INV-2026-001" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Invoice Date <span>*</span></label>
+                        <input type="date" [(ngModel)]="invoiceDate" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" [(ngModel)]="dueDate" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Line Items -->
+            <div class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2>Invoice Line Items</h2>
+                        <p>Add products or services listed on the invoice.</p>
+                    </div>
+                </div>
+
+                <div class="items-header">
+                    <span>Description</span>
+                    <span>Quantity</span>
+                    <span>Unit Price (₹)</span>
+                    <span></span>
+                </div>
+
+                @for (item of items; track $index) {
+                <div class="item-row">
+                    <input type="text" [(ngModel)]="item.description" placeholder="Item description" />
+
+                    <input type="number" [(ngModel)]="item.quantity" min="1" />
+
+                    <input type="number" [(ngModel)]="item.unitPrice" min="0" placeholder="0.00" />
+
+                    <button type="button" class="delete-button" (click)="removeItem($index)"
+                        [disabled]="items.length === 1" aria-label="Remove item">
+                        ×
+                    </button>
+                </div>
+                }
+
+                <button type="button" class="add-item-button" (click)="addItem()">
+                    + Add Line Item
+                </button>
+            </div>
+
+            <!-- Amount Details -->
+            <div class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <div>
+                        <h2>Amount Details</h2>
+                        <p>Review the invoice totals.</p>
+                    </div>
+                </div>
+
+                <div class="amount-details">
+                    <div class="amount-row">
+                        <span>Subtotal</span>
+                        <strong>{{ subtotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+                    </div>
+
+                    <div class="form-group tax-input">
+                        <label>Tax Amount (₹)</label>
+                        <input type="number" [(ngModel)]="tax" min="0" placeholder="Enter tax amount" />
+                    </div>
+
+                    <div class="amount-row total-row">
+                        <span>Total Amount</span>
+                        <strong>{{ total | currency:'INR':'symbol':'1.2-2' }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">04</span>
+                    <div>
+                        <h2>Review Notes</h2>
+                        <p>Record any observations or concerns.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea [(ngModel)]="notes" rows="4" placeholder="Enter review notes here..."></textarea>
+                </div>
+            </div>
+            @if (submitted && hasMissingFields) {
+            <div class="validation-message">
+                Please complete all required fields and check the line items.
+            </div>
+            }
+
+            @if (duplicateError) {
+            <div class="error-message">
+                {{ duplicateError }}
+            </div>
+            }
+
+            <div class="form-actions">
+                @if (validationIssues.length > 0) {
+                <div class="error-message">
+                    <strong>Please fix these issues:</strong>
+                    <ul>
+                        @for (issue of validationIssues; track $index) {
+                        <li>{{ issue }}</li>
+                        }
+                    </ul>
+                </div>
+                }
+
+                @if (validationWarnings.length > 0) {
+                <div class="validation-message">
+                    <strong>Warnings:</strong>
+                    <ul>
+                        @for (warning of validationWarnings; track $index) {
+                        <li>{{ warning }}</li>
+                        }
+                    </ul>
+                </div>
+                }
+                <button type="button" class="submit-button" (click)="submitForReview()">
+                    Submit for Human Review →
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Summary Panel -->
+        <aside class="summary-card">
+
+            <div class="summary-icon">▤</div>
+            <h2>Review Summary</h2>
+            <p class="summary-description">
+                Check the information before submitting.
+            </p>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+                <span>Vendor</span>
+                <strong>{{ vendorName || 'Not entered' }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Invoice Number</span>
+                <strong>{{ invoiceNumber || 'Not entered' }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Line Items</span>
+                <strong>{{ items.length }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>{{ subtotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <strong>{{ total | currency:'INR':'symbol':'1.2-2' }}</strong>
+            </div>
+
+            <div class="human-review-note">
+                <strong>Human approval required</strong>
+                <p>
+                    This form does not authorize payments. An authorized reviewer
+                    must verify and approve the invoice separately.
+                </p>
+            </div>
+
+        </aside>
+
+    </div>
+</section>
